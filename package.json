@@ -1,0 +1,15 @@
+{
+  "name": "primers-sform-monorepo",
+  "version": "3.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "run_backend.bat",
+    "build:frontend": "cd frontend && npm run build",
+    "install:all": "npm install --prefix frontend && .\\.venv\\Scripts\\pip install -r backend/requirements.txt"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
