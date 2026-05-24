@@ -49,10 +49,10 @@ const Avatar: React.FC<AvatarProps> = ({ isTyping, isResponding, mousePos, isIdl
     }, [relativePos.distance]);
 
     const browPaths = {
-        neutral: { L: "M25 38 Q 35 38 43 38", R: "M75 38 Q 65 38 57 38" },
-        serious: { L: "M25 38 Q 35 37 43 36", R: "M75 38 Q 65 37 57 36" }, // Flat, less aggressive
-        cautious: { L: "M25 34 Q 35 35 43 38", R: "M75 34 Q 65 35 57 38" }, // Softened
-        analytical: { L: "M25 36 Q 35 34 43 36", R: "M75 36 Q 65 34 57 36" } // Less steep slant
+        neutral:    { L: "M27 33 Q 35 33 43 33", R: "M73 33 Q 65 33 57 33" },     // Flat, high up
+        serious:    { L: "M27 33 Q 35 32 43 31", R: "M73 33 Q 65 32 57 31" },     // Gentle inward angle only
+        cautious:   { L: "M27 30 Q 35 31 43 33", R: "M73 30 Q 65 31 57 33" },     // Soft raised outer ends
+        analytical: { L: "M27 31 Q 35 30 43 31", R: "M73 31 Q 65 30 57 31" }      // Subtle arch, no sharp slant
     };
 
     const activeEmotion = useMemo(() => {
@@ -213,7 +213,7 @@ const Avatar: React.FC<AvatarProps> = ({ isTyping, isResponding, mousePos, isIdl
                 <motion.g animate={parallax.eyes} transition={springProps}>
                     {/* Left Eye */}
                     <g transform="translate(35, 45)">
-                        <circle r="8" fill="rgba(0,0,0,0.9)" />
+                        <circle r="9" fill="rgba(0,0,0,0.9)" />
                         <motion.circle
                             animate={parallax.pupils}
                             r={isHovered ? 3.5 : (2 + proximity * 1.2)} // Reduced proximity amplification
@@ -224,7 +224,7 @@ const Avatar: React.FC<AvatarProps> = ({ isTyping, isResponding, mousePos, isIdl
                     </g>
                     {/* Right Eye */}
                     <g transform="translate(65, 45)">
-                        <circle r="8" fill="rgba(0,0,0,0.9)" />
+                        <circle r="9" fill="rgba(0,0,0,0.9)" />
                         <motion.circle
                             animate={parallax.pupils}
                             r={isHovered ? 3.5 : (2 + proximity * 1.2)} // Reduced proximity amplification
